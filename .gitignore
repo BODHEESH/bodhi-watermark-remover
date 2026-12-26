@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Media and models
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.pt
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,35 @@
+# Settings for bodhi-unwatermark, shown with their default values.
+# Use it with: bodhi-unwatermark remove video.mp4 --config sample_config.yaml
+# Command-line flags win over this file.
+
+# --- Where the watermark is ---------------------------------------------------
+# Leave both empty to detect the watermark automatically.
+
+# One or more boxes as [x, y, width, height] in pixels, measured from the top
+# left corner, or as percentages: "80%,90%,18%,8%".
+bbox: []
+# An image the size of the video. White marks the watermark.
+# A relative path starts at the folder of this file.
+mask: null
+# Grow a detected or loaded mask by this many pixels.
+dilate: 3
+
+# --- Automatic detection ------------------------------------------------------
+detect_samples: 60 # frames to analyse
+detect_sensitivity: 0.5 # 0 is strict, 1 finds fainter marks and more false ones
+detect_max_regions: 4
+
+# --- Inpainting ---------------------------------------------------------------
+method: telea # telea, ns, lama, or an installed plug-in
+radius: 4.0 # telea and ns only
+device: auto # lama only: auto, cpu, cuda or mps
+model_path: null # lama only: use a model file you already have
+
+# --- Encoding -----------------------------------------------------------------
+crf: null # lower is better; null means 16, or 24 for WebM
+preset: medium # x264 preset: a slower one gives smaller files
+
+# --- Files --------------------------------------------------------------------
+suffix: _clean # added to the name when no output is given
+overwrite: false
+recursive: false # batch only: include subfolders

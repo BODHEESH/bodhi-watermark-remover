@@ -1,0 +1,4 @@
+# Optional AI engine (LaMa). A large download.
+# PyTorch 2.16 can no longer load TorchScript files, which is how LaMa is published.
+-r requirements.txt
+torch>=2.1,<2.16
