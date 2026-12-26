@@ -263,6 +263,10 @@ class VideoWriter:
         filters = f"scale=out_color_matrix={info.matrix}:out_range=tv"
         filters += ":flags=accurate_rnd+full_chroma_int"
         filters += f",setsar={info.sample_aspect_ratio.replace(':', '/')}"
+        if info.color_space not in _MATRICES:
+            # Newer ffmpeg versions label the result as BT.601. Players would then show
+            # other colours than for the source, which has no label.
+            filters += ",setparams=colorspace=unknown"
         command = [_require("ffmpeg"), "-v", "error", "-y"]
         if info.video_delay > 0.001:
             command += ["-itsoffset", f"{info.video_delay:.6f}"]

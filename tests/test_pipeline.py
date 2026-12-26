@@ -58,7 +58,8 @@ def test_detects_and_removes_the_watermark(tmp_path, marked_video, clean_frames,
     now = np.mean([psnr(region(a), region(b)) for a, b in zip(result, clean_frames, strict=False)])
     assert now > was + 4
     # The rest of the picture only goes through one more high quality encode.
-    top = [psnr(a[:130], b[:130]) for a, b in zip(result, clean_frames, strict=False)]
+    source = list(read_frames(before))
+    top = [psnr(a[:130], b[:130]) for a, b in zip(result, source, strict=False)]
     assert min(top) > 35
     assert list(tmp_path.iterdir()) == [output]
 
